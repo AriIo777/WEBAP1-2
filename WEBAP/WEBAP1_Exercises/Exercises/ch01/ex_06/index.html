@@ -8,13 +8,46 @@
     <script>
         $(document).ready(function()
         {
-            // TODO: #add (and Enter in #task): append a new <li> to #list
-
-            // TODO: click on an <li>: toggle the class done (event delegation!)
-
-            // TODO: #clearDone: remove all completed tasks
-
-            // TODO: update #count
+            // Update #count = number of open (not done) tasks
+            function updateCount()
+            {
+                $("#count").text($("#list li").not(".done").length);
+            }
+ 
+            // Add a task from #task to #list
+            function addTask()
+            {
+                var text = $("#task").val().trim();
+                if (text === "") return;            // empty tasks are not added
+ 
+                $("#list").append($("<li>").text(text));
+                $("#task").val("").focus();         // clear the field
+                updateCount();
+            }
+ 
+            // #add button and Enter in #task
+            $("#add").on("click", addTask);
+            $("#task").on("keydown", function(e)
+            {
+                if (e.key === "Enter") addTask();
+            });
+ 
+            // Event delegation: the handler sits on #list, which already exists,
+            // and reacts to clicks on any <li> inside it, including ones added later
+            $("#list").on("click", "li", function()
+            {
+                $(this).toggleClass("done");
+                updateCount();
+            });
+ 
+            // Remove all completed tasks
+            $("#clearDone").on("click", function()
+            {
+                $("#list li.done").remove();
+                updateCount();
+            });
+ 
+            updateCount();
         });
     </script>
 </head>

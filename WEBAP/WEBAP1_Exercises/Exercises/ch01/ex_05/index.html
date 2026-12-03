@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
+ 
 <head>
     <meta charset="UTF-8">
     <title>Exercise 1.5</title>
@@ -8,21 +8,21 @@
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
         $(document).ready(function () {
-
-
-
+ 
+ 
+ 
             $("#name").on("input", function () {
-
+ 
                 if ($("#name").val().trim() == "") {
                     $("#summary").prop("disabled", true);
                 }
                 else {
                     $("#summary").prop("disabled", false);
                 }
-
+ 
             });
-
-
+ 
+ 
             // TODO: #summary: display all values in the list #output
             $("#summary").click(function () {
                 $("#output").empty();
@@ -32,10 +32,10 @@
                 $("#output").append("<li> Language: " + $("input[name='language']:checked").val() + "</li>");
                 $("#output").append("<li> Newsletter: " + $("#newsletter").prop("checked") + "</li>");
                 $("#output").append("<li> Remarks: " + $("#remarks").val() + "</li>");
-
+ 
             });
             // TODO: enable/disable #summary depending on the name field (event input)
-
+ 
             // TODO: #reset: clear all fields and the list
             $("#reset").click(function () {
             $("#name").val("");
@@ -48,7 +48,7 @@
         });
     </script>
 </head>
-
+ 
 <body>
     <h2>Exercise 1.5 – Registration</h2>
     <form id="registration">
@@ -79,5 +79,5 @@
     </form>
     <ul id="output"></ul>
 </body>
-
+ 
 </html>
