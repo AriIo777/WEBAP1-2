@@ -1,56 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Exercise 1.6</title>
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
-            // Update #count = number of open (not done) tasks
-            function updateCount()
-            {
-                $("#count").text($("#list li").not(".done").length);
-            }
- 
-            // Add a task from #task to #list
-            function addTask()
-            {
-                var text = $("#task").val().trim();
-                if (text === "") return;            // empty tasks are not added
- 
-                $("#list").append($("<li>").text(text));
-                $("#task").val("").focus();         // clear the field
-                updateCount();
-            }
- 
-            // #add button and Enter in #task
+        $(document).ready(function () {
+
             $("#add").on("click", addTask);
-            $("#task").on("keydown", function(e)
-            {
-                if (e.key === "Enter") addTask();
+            $("#task").on("keydown", function (e) {
+                if (e.key === "Enter") {
+                    addTask();
+                }
             });
- 
-            // Event delegation: the handler sits on #list, which already exists,
-            // and reacts to clicks on any <li> inside it, including ones added later
-            $("#list").on("click", "li", function()
-            {
+
+            function addTask() {
+                if ($("#task").val() === "") return;
+                $("#list").append("<li>" + $("#task").val() + "</li>");
+                $("#task").val("");
+
+            }
+
+            $("#list").on("click", "li", function () {
                 $(this).toggleClass("done");
-                updateCount();
             });
- 
-            // Remove all completed tasks
-            $("#clearDone").on("click", function()
-            {
-                $("#list li.done").remove();
-                updateCount();
+
+
+            $("#clearDone").click(function () {
+                $("li.done").remove();
             });
- 
-            updateCount();
+
         });
     </script>
 </head>
+
 <body>
     <h2>Exercise 1.6 – To-do list</h2>
     <p>
@@ -61,4 +46,5 @@
     <p>Open tasks: <span id="count">0</span></p>
     <ul id="list"></ul>
 </body>
+
 </html>
