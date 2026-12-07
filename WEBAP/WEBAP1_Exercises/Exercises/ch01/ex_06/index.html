@@ -17,20 +17,24 @@
             });
 
             function addTask() {
+                
                 if ($("#task").val() === "") return;
                 $("#list").append("<li>" + $("#task").val() + "</li>");
                 $("#task").val("");
-
+                $("#count").text($("#list li").not(".done").length);
             }
 
             $("#list").on("click", "li", function () {
                 $(this).toggleClass("done");
+                $("#count").text($("#list li").not(".done").length);
             });
 
 
             $("#clearDone").click(function () {
                 $("li.done").remove();
             });
+
+            
 
         });
     </script>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Exercise 1.7</title>
@@ -8,55 +9,49 @@
     <script>
         // TODO: rewrite the following plain JavaScript code with jQuery
 
-        document.addEventListener("DOMContentLoaded", function()
-        {
-            document.getElementById("setTitle").addEventListener("click", function()
-            {
-                let text = document.getElementById("newTitle").value;
-                document.getElementById("title").textContent = text;
-                document.getElementById("newTitle").value = "";
+        $(document).ready(function () {
+
+            $("#setTitle").on("click", function () {
+                let text = $("#newTitle").val();
+                $("#title").text(text);
+                $("#newTitle").val();
             });
 
-            document.getElementById("toggleTheme").addEventListener("click", function()
-            {
-                document.body.classList.toggle("dark");
+            $("#toggleTheme").on("click", function () {
+                $("*").toggleClass("dark");
             });
 
-            let box = document.getElementById("colorBox");
-            box.addEventListener("mouseenter", function()
-            {
-                box.style.backgroundColor = "orange";
-            });
-            box.addEventListener("mouseleave", function()
-            {
-                box.style.backgroundColor = "";
+            let box = $("#colorBox").val();
+
+            $("#colorBox").mouseenter(function () {
+                $(this).css("background-color", "orange")
             });
 
-            document.getElementById("plus").addEventListener("click", function()
-            {
-                let counter = document.getElementById("counter");
-                counter.innerHTML = Number(counter.innerHTML) + 1;
+            $("#colorBox").mouseleave(function () {
+                $(this).css("background-color", "white")
             });
 
-            document.getElementById("size").addEventListener("change", function()
-            {
-                document.getElementById("sample").style.fontSize = this.value;
+            $("#plus").on("click", function () {
+                $("#counter").html(Number($("#counter").html()) + 1);
             });
 
-            document.getElementById("show").addEventListener("change", function()
-            {
-                if (this.checked)
-                {
-                    document.getElementById("secret").style.display = "";
+            $("#size").on("change", function () {
+                $("#sample").css("font-size", $("#size").val())
+            });
+
+           $("#show").on("change", function () {
+                if ($("#show").prop("checked")) {
+                    $("#secret").css("display", "");
                 }
-                else
-                {
-                    document.getElementById("secret").style.display = "none";
+                else {
+                    $("#secret").css("display", "none");
                 }
+                
             });
         });
     </script>
 </head>
+
 <body>
     <h2 id="title">Exercise 1.7 – From JavaScript to jQuery</h2>
 
@@ -85,4 +80,5 @@
     <p><label><input type="checkbox" id="show"> Show the secret</label></p>
     <p id="secret" style="display: none">jQuery is just JavaScript!</p>
 </body>
+
 </html>
