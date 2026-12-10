@@ -1,2 +1,2 @@
 TODO: What happens if the file does not exist?
-Nothing
+Status 404/doesnt exist

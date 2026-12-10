@@ -9,6 +9,13 @@
         $(document).ready(function()
         {
             // TODO: when a letter is clicked, load the entries of the corresponding page
+            $("a").click(function (e) {
+            e.preventDefault();
+            let name = $(this).attr("href");
+            $("#dictionary").load(name+" .entry")
+            });
+            
+            
             //       (a.html, b.html, ...) into #dictionary
         });
     </script>

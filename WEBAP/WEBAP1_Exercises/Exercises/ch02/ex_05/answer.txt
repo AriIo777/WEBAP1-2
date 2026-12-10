@@ -1,1 +1,2 @@
 TODO: Why can't the LPEM website be loaded?
+Because its a CORS error which means the server from the website havent given permission for me to use the website 
