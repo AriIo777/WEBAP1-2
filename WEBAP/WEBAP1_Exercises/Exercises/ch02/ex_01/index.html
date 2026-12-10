@@ -8,7 +8,11 @@
     <script>
         $(document).ready(function()
         {
-            // TODO: #load: load name.txt into #output
+
+            $("#load").click(function () {
+            $("#output").load("name.txt");
+            });
+        
         });
     </script>
 </head>

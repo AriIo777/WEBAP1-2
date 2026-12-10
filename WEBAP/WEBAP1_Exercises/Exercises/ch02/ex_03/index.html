@@ -9,6 +9,14 @@
         $(document).ready(function()
         {
             // TODO: load the corresponding text file when a link is clicked
+            $("a").click(function (e) {
+                e.preventDefault();
+                let page = $(this).html(); 
+                let pageToLowercase=page.toLowerCase();
+                $("#output").load(pageToLowercase+".txt");
+            });
+
+            
         });
     </script>
 </head>
