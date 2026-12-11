@@ -1,20 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Exercise 2.9</title>
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
+        $(document).ready(function () {
             // TODO 1: #button fills the list #brands with the brands of brands.html
+            $("#button").click(function (e) {
+                $("#brands").load("brands.html option")
+                let brand = $("#brands").val();
+                //console.log(brand);
+                // $("#cars").load("cars.html ."+brand)
+                // console.log("#cars").val();
+            });
+
+            $("#brands").on("change", function (e) {
+                //console.log("test");
+                let brand = $("#brands").val();
+                $("#cars").load("cars.html ."+brand);
+                // console.log("#cars").val();
+            });
+
             // TODO 2: when a brand is selected (event change), #cars shows the cars of this brand
             //         (cars.html)
         });
     </script>
 </head>
+
 <body>
     <select id="brands"></select> <select id="cars"></select><br>
     <button id="button">Get brands</button>
 </body>
+
 </html>
